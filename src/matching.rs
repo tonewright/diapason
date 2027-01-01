@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2027 stringwright
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 use alloc::{collections::BTreeMap, vec::Vec};
 use core::cmp::Ordering;
 

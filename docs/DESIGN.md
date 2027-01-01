@@ -35,7 +35,17 @@ requires. They own input limits, discovery, authorization and any fallback.
 There is no registry of application features in this crate. A new identifier
 works with an existing build of Diapason.
 
-## 4. Keep behavior testable across releases
+## 4. Keep the comparison in a library of its own
+
+Both sides of a comparison must follow the same rules, and they are released apart. An
+application and the tools around it can share this crate without depending on each other.
+A copy in each would let the rules drift, and one inside an application would make every
+tool depend on that application.
+
+The crate stays this small for the same reason. Anything that changes often, such as a
+list of capabilities or a transport, would force all of them to update together.
+
+## 5. Keep behavior testable across releases
 
 The [portable cases](MATCHING.md#portable-cases) capture results independently
 of the Rust API. Preserve the interpretation of existing cases. A change to

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2027 stringwright
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 //! Show each required capability, including missing and disjoint offers.
 
 use diapason::{Offers, Outcome, Requirements};

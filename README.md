@@ -1,6 +1,6 @@
 <h1 align="center">Diapason</h1>
 
-<p align="center">Find the capability revisions two applications have in common.</p>
+<p align="center">Let two applications agree on what they can do together, whatever their versions.</p>
 
 <p align="center">
   <a href="https://github.com/tonewright/diapason/actions/workflows/check.yml"><img src="https://github.com/tonewright/diapason/actions/workflows/check.yml/badge.svg?branch=main&amp;event=push" alt="Check Diapason"></a>
@@ -11,39 +11,41 @@
 <p align="center">
   <a href="#install">Install</a> ·
   <a href="#compare-two-applications">Example</a> ·
-  <a href="API.md">API</a> ·
+  <a href="docs/DECLARING.md">Declare capabilities</a> ·
   <a href="docs/MATCHING.md">Matching rules</a> ·
-  <a href="cases/revisions.tsv">Test cases</a>
+  <a href="API.md">API</a>
 </p>
 
-An image editor can read revisions **1 and 3** of a camera's image data.
-The camera offers **2 and 3**. They can use **3**. For cropping, the editor needs
-revision **2** and the camera offers **1 and 3**. The gap matters.
+A tool that checks another application's version can break whenever that version goes up,
+even if nothing it uses has changed. With Diapason each side lists its *capabilities*
+instead, such as reading an image, with a number for every form of it that it supports.
+A release that changes one capability leaves the tools that use the others working.
+
+Here an image editor works with a camera:
 
 | Capability | Editor accepts | Camera offers | Result |
-| --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- |
 | `image.read` | 1, 3 | 2, 3 | **3** |
 | `image.crop` | 2 | 1, 3 | No common revision |
 | `image.save` | 1 | — | Missing offer |
 
-Diapason returns a result for every requirement. An editor can use that evidence
-to offer a preview and explain why it cannot save. The editor decides which
-capabilities each action needs.
+The editor can still show a preview, and can say why it cannot crop or save.
 
-The Rust library uses `no_std` with `alloc` and has no external dependencies.
+Diapason was made for tools that work beside [Overtone and Timbre](https://overtone.tools),
+and it knows nothing about either. Any two programs can use it, over any connection or
+file. The library is `no_std` with `alloc` and has no dependencies.
 
 ## Install
 
-Use Rust 1.95 or later. To work from a checkout beside your application, add
-the following to your application's `Cargo.toml`.
-
 ```toml
 [dependencies]
-diapason = { path = "../diapason" }
+diapason = { git = "https://github.com/tonewright/diapason", tag = "v0.1.0" }
 ```
 
-For reproducible builds from Git, pin a reviewed commit with Cargo's `rev` field
-and keep your lockfile under version control.
+Diapason needs Rust 1.95 or later. It is not on crates.io. Before 1.0 a minor version may
+change the API, and the [changelog](CHANGELOG.md) says how to move. The
+[matching rules](docs/MATCHING.md) and their [test cases](cases/revisions.tsv) let you
+write the same check in another language.
 
 ## Compare two applications
 
@@ -64,24 +66,40 @@ assert_eq!(report.get("image.save"), Some(&Outcome::Missing));
 assert!(!report.is_satisfied());
 ```
 
-Run the [complete example](examples/compare.rs) from this repository.
+Run the [complete example](examples/compare.rs) from a checkout.
 
 ```sh
-cargo run --locked --offline --example compare
+cargo run --locked --example compare
 ```
 
-## Choosing a revision
+## What your application decides
 
-If several revisions match, the report lists **all** of them in ascending order.
-Your application decides which one to use. It also checks permissions,
-dependencies between capabilities and whether the operation is still valid
-when it runs.
+| Diapason | Your application |
+| :--- | :--- |
+| Checks that both lists are well formed | Sends and receives the lists, and limits their size |
+| Gives a result for every requirement | Decides which capabilities an action needs |
+| Lists all shared revisions in ascending order | Chooses one of them |
+| Tells a missing offer from one without a shared revision | Explains the problem or falls back |
 
-An empty list of requirements succeeds. A missing offer for a required
-capability always fails that requirement. See the [API guide](API.md) for
-input errors, ordering and how long a report can be kept.
+A match is not permission. Your application still checks access, and whether the action
+is valid when it runs.
 
-## Contributing
+If you publish capabilities for others to use, read
+[how to declare them](docs/DECLARING.md) first. It covers names, when to add a revision
+and when to drop one.
 
-Read the [contribution guide](CONTRIBUTING.md) to run the tests or add a case.
-Diapason is licensed under [GPL-3.0-or-later](LICENSE).
+## When to use something else
+
+| You have | Use |
+| :--- | :--- |
+| One library and the programs built with it | Cargo's versions and [semver](https://crates.io/crates/semver) |
+| One file format and one reader | A version number in the file |
+| A protocol that already agrees on versions as it connects | That protocol |
+
+## Project
+
+[Documentation](DECISIONS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
+[Security](SECURITY.md)
+
+Licensed under [GPL-3.0-or-later](LICENSE). A program you distribute with Diapason in it
+must be under the GPL too. The matching rules can be implemented without this code.

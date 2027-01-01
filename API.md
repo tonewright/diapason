@@ -1,4 +1,4 @@
-# Using Diapason
+# Diapason API
 
 The caller supplies two lists of pairs. Each pair holds an identifier and the
 exact revisions accepted or offered. No ranges or implied upgrades are added.

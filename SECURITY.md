@@ -1,9 +1,16 @@
-# Reporting a security issue
+# Security
 
-For a security issue, use **Report a vulnerability** on the
-[Security tab](https://github.com/tonewright/diapason/security) if available.
-Otherwise request a private contact from a maintainer without disclosing details
-in a public issue.
+An application may pass Diapason a list that came from a program it does not trust. It is
+a security bug if such a list makes Diapason panic, hang or report a shared revision that
+one side did not declare.
 
-In private, include the affected version, platform, impact and a small synthetic
-example. Remove private identifiers, paths and credentials.
+Diapason sets no limit on size. [Limit the input](API.md#ownership-and-cost) before you
+decode it. A match says that two programs can work together. It never says that they may,
+so check access separately.
+
+Use **Security → Report a vulnerability** on GitHub to report a problem privately. If the
+button is unavailable, follow
+[Tonewright's reporting instructions](https://github.com/tonewright/.github/blob/main/SECURITY.md).
+
+Include the version and the two lists that show the problem, with made-up names. Fixes
+are made on the latest commit of `main`.

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2027 stringwright
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 //! Exercise the public API from the portable conformance cases.
 
 use diapason::{Offers, Outcome, Requirements};

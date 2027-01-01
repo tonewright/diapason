@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2027 stringwright
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Check the package as an external consumer, then stage a verified release on request."""
 
 import argparse
@@ -46,7 +49,8 @@ def verify_manifest(release):
 
 
 def check_guides(package, consumer):
-    for guide in (package / "README.md", package / "API.md", *package.glob("docs/*.md")):
+    for guide in (package / "README.md", package / "API.md", package / "CHANGELOG.md", package / "SECURITY.md",
+                  package / "RELEASING.md", *package.glob("docs/*.md")):
         text = guide.read_text(encoding="utf-8")
         for link in re.findall(r'(?:\]\(|href=")([^)"]+)', text):
             if link.startswith(("https://", "#")):
@@ -77,10 +81,15 @@ def check_consumer(archive, name):
         (consumer / "src/bin").mkdir(parents=True)
         guide = (package / "README.md").read_text(encoding="utf-8")
         example = re.search(r"```toml\n(.*?)\n```", guide, re.S).group(1)
-        require(tomllib.loads(example)["dependencies"]["diapason"]["path"] == "../diapason",
-                "Update the consumer layout to match the installation example")
+        version = name.removeprefix("diapason-")
+        require(tomllib.loads(example)["dependencies"] == {"diapason": {
+            "git": "https://github.com/tonewright/diapason", "tag": f"v{version}"}},
+                "The README installs another version")
+        require(f"\n## {version}\n" in (package / "CHANGELOG.md").read_text(encoding="utf-8"),
+                "The changelog has no entry for this version")
         manifest = '[package]\nname = "reader"\nversion = "0.0.0"\nedition = "2024"\n'
-        (consumer / "Cargo.toml").write_text(manifest + example.replace("../diapason", "../" + name), encoding="utf-8")
+        (consumer / "Cargo.toml").write_text(
+            f'{manifest}[dependencies]\ndiapason = {{ path = "../{name}" }}\n', encoding="utf-8")
         check_guides(package, consumer)
         run("cargo", "generate-lockfile", "--offline", cwd=consumer)
         for example in sorted((consumer / "src/bin").glob("*.rs")):

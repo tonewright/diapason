@@ -1,9 +1,21 @@
 # Releasing Diapason
 
+A version is a Git tag. Nothing is published to crates.io. A tag never moves, so a
+mistake is corrected by a new version.
+
+- A patch version breaks no caller.
+- Before 1.0 a minor version may. Its [changelog](CHANGELOG.md) entry says how to move.
+- Changing the [matching rules](docs/MATCHING.md) is a last resort. Programs on different
+  versions could then disagree about the same lists. It takes a minor version, and the
+  changelog says which lists are affected.
+
+## Make a version
+
 1. Review the public API, behavior changes, dependencies and license. Use a new minor
    version for an incompatible change before 1.0. Document how callers can migrate.
-2. Update the version in `Cargo.toml` and regenerate `Cargo.lock` with
-   `cargo generate-lockfile --offline`. Run the [contribution checks](CONTRIBUTING.md#run-the-checks).
+2. Update the version in `Cargo.toml`, the install tag in the [README](README.md) and the
+   heading in the [changelog](CHANGELOG.md). Regenerate `Cargo.lock` with
+   `cargo update --workspace --offline`. Run the [contribution checks](CONTRIBUTING.md#run-the-checks).
 3. Review `cargo package --list --locked --offline` and the diff from the previous release.
    Confirm that the case table and documentation describe the packaged implementation.
 4. On the reviewed commit, run `python tools/check.py --release`. A release build requires
