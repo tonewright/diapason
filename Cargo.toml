@@ -1,0 +1,19 @@
+[package]
+name = "diapason"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Match required capabilities against explicitly offered revisions."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tonewright/diapason"
+readme = "README.md"
+publish = false
+include = ["src/**", "examples/**", "tests/**", "cases/**", "docs/**", "README.md", "API.md", "CONTRIBUTING.md", "DECISIONS.md", "SECURITY.md", "RELEASING.md", "rust-toolchain.toml", "LICENSE", "tools/check.py"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
