@@ -30,6 +30,20 @@ A successful entry yields `Outcome::Common` with a nonempty sorted vector.
 To check two independent actions, build requirements for each and reuse the
 same offers. Validate the complete action before using any partial match.
 
+## When revisions depend on each other
+
+Only combine requirements that can vary independently. Imagine a printer
+accepts page revision 1 with ink revision 2, or page revision 2 with ink
+revision 1. Advertising both lists as `[1, 2]` would also admit the invalid
+pair (2, 2). The printer owner can define a capability such as
+`example.printer.render` with a distinct revision per supported combination.
+Alternatively, the host can check each complete supported combination
+separately. Never assemble a combination from different reports.
+
+The owner defines the identifier, revision meanings and behavior on failure.
+A match tells the caller which revisions overlap. The caller still chooses a
+supported revision, verifies the inputs and obtains permission to act.
+
 ## Rejected input
 
 Construction returns the first invalid row. Match the `Invalid` variant
