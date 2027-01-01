@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2027 stringwright
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 //! Check declaration failures and the distinction between absent and unrequested entries.
 
 use diapason::{Invalid, Offers, Outcome, Requirements};

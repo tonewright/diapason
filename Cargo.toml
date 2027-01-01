@@ -8,7 +8,7 @@ license = "GPL-3.0-or-later"
 repository = "https://github.com/tonewright/diapason"
 readme = "README.md"
 publish = false
-include = ["src/**", "examples/**", "tests/**", "cases/**", "docs/**", "README.md", "API.md", "CONTRIBUTING.md", "DECISIONS.md", "SECURITY.md", "RELEASING.md", "rust-toolchain.toml", "LICENSE", "tools/check.py"]
+include = ["src/**", "examples/**", "tests/**", "cases/**", "docs/**", "README.md", "API.md", "CHANGELOG.md", "CONTRIBUTING.md", "DECISIONS.md", "SECURITY.md", "RELEASING.md", "rust-toolchain.toml", "LICENSE", "tools/check.py"]
 
 [lints.rust]
 unsafe_code = "forbid"
