@@ -29,3 +29,5 @@ Add a line to the [changelog](CHANGELOG.md) for anything a program would notice.
 Keep each branch focused on one change. Describe any change in accepted values,
 output order, allocations or public API. Include the checks you ran and their
 results. See [SECURITY.md](SECURITY.md) for private reporting.
+
+A contribution is under the [MIT licence](LICENSE).

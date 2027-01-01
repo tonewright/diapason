@@ -43,7 +43,8 @@ A copy in each would let the rules drift, and one inside an application would ma
 tool depend on that application.
 
 The crate stays this small for the same reason. Anything that changes often, such as a
-list of capabilities or a transport, would force all of them to update together.
+list of capabilities or a transport, would force all of them to update together. It is
+under the MIT licence so that a tool can use it whatever its own licence is.
 
 ## 5. Keep behavior testable across releases
 

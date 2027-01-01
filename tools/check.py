@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2027 stringwright
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 
 """Check the package as an external consumer, then stage a verified release on request."""
 
@@ -37,7 +37,7 @@ def verify_manifest(release):
     require(len(metadata["packages"]) == 1, "The library must build independently")
     package = metadata["packages"][0]
     require(not package["dependencies"], "Unexpected dependency")
-    require(package["license"] == "GPL-3.0-or-later", "Review the package license")
+    require(package["license"] == "MIT", "Review the package license")
     require(all("custom-build" not in t["kind"] for t in package["targets"]), "Unexpected build script")
     require(package["name"] == "diapason", "Unexpected package name")
     version = package["version"]
