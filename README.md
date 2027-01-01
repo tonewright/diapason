@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/tonewright/diapason/actions/workflows/check.yml"><img src="https://github.com/tonewright/diapason/actions/workflows/check.yml/badge.svg?branch=main&amp;event=push" alt="Check Diapason"></a>
   <a href="rust-toolchain.toml"><img src="https://img.shields.io/badge/Rust-1.95%2B-d9c08a?labelColor=161920" alt="Rust 1.95 or later"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-d9c08a?labelColor=161920" alt="GPL-3.0-or-later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d9c08a?labelColor=161920" alt="MIT"></a>
 </p>
 
 <p align="center">
@@ -101,5 +101,4 @@ and when to drop one.
 [Documentation](DECISIONS.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) ·
 [Security](SECURITY.md)
 
-Licensed under [GPL-3.0-or-later](LICENSE). A program you distribute with Diapason in it
-must be under the GPL too. The matching rules can be implemented without this code.
+Licensed under [MIT](LICENSE).

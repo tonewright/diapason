@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2027 stringwright
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 //! Compare explicit sets of capability revisions without choosing a revision for the caller.
 //!

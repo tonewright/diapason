@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2027 stringwright
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 
 //! Exercise the public API from the portable conformance cases.
 
